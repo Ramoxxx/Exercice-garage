@@ -1,0 +1,540 @@
+# 6. Parcours utilisateur et wireframes
+
+## 6.1. Objectif
+
+Ce livrable présente le parcours utilisateur permettant à un client
+particulier de prendre rendez-vous en ligne auprès du Garage Lambert & Fils.
+
+Il permet de visualiser :
+
+- Les différentes étapes de la réservation.
+- Les interactions entre le client et le système.
+- Les décisions prises automatiquement par le système.
+- Les interventions nécessaires du personnel du garage.
+- Les principaux écrans de l'interface publique.
+- Les cas particuliers et les erreurs possibles.
+
+Le parcours est conçu en tenant compte des exigences fonctionnelles
+définies au point 4 et des règles de gestion définies au point 5.
+
+## 6.2. Parcours utilisateur
+
+### 6.2.1. Identification du parcours
+
+| Élément | Description |
+|---|---|
+| Identifiant | PU01 |
+| Nom | Prendre rendez-vous en ligne |
+| Acteur principal | Client particulier |
+| Acteurs secondaires | Marc, Thomas, Sophie |
+| Objectif | Réserver une intervention pour un véhicule |
+| Précondition | Le site est accessible et propose des prestations réservables. |
+| Déclencheur | Le client souhaite prendre rendez-vous. |
+| Postcondition | Une réservation confirmée ou en attente de validation est enregistrée. |
+
+### 6.2.2. Scénario nominal
+
+Le scénario nominal correspond à une réservation pour une intervention
+d'une durée inférieure ou égale à une heure, ne nécessitant pas de
+validation manuelle.
+
+| Étape | Action du client | Réponse du système |
+|---|---|---|
+| 1 | Accède au site du garage. | Affiche l'interface publique. |
+| 2 | Accède à la prise de rendez-vous. | Affiche les prestations réservables. |
+| 3 | Sélectionne une prestation. | Affiche son prix et sa durée prévue. |
+| 4 | Passe à l'étape suivante. | Calcule et affiche les créneaux disponibles. |
+| 5 | Sélectionne une date et un créneau. | Mémorise temporairement la sélection. |
+| 6 | Passe à l'étape suivante. | Affiche le formulaire et le récapitulatif. |
+| 7 | Encode ses coordonnées. | Vérifie la validité des informations. |
+| 8 | Encode la marque et le modèle de son véhicule. | Vérifie les informations obligatoires. |
+| 9 | Vérifie le récapitulatif. | Affiche la prestation, le prix, la durée et le créneau. |
+| 10 | Valide sa réservation. | Vérifie à nouveau la disponibilité des ressources. |
+| 11 | Attend le résultat. | Enregistre et confirme la réservation. |
+| 12 | Consulte la confirmation. | Affiche l'identifiant unique du rendez-vous. |
+| 13 | Reçoit un e-mail. | Envoie la confirmation avec l'identifiant de réservation. |
+| 14 | Reçoit un SMS avant le rendez-vous. | Envoie un rappel 24 heures avant le rendez-vous. |
+
+La confirmation automatique des interventions d'une heure ou moins
+constitue une règle déduite qui reste à valider avec le client (RG06).
+
+### 6.2.3. Scénario alternatif : validation manuelle
+
+Ce scénario concerne les interventions dont la durée prévue est
+strictement supérieure à une heure.
+
+Les étapes 1 à 10 du scénario nominal restent identiques.
+
+| Étape | Acteur | Action |
+|---|---|---|
+| A11 | Système | Enregistre la demande avec le statut « En attente de validation ». |
+| A12 | Système | Génère un identifiant unique. |
+| A13 | Système | Informe le client que sa demande nécessite une validation. |
+| A14 | Système | Envoie un e-mail contenant l'identifiant de réservation. |
+| A15 | Personnel autorisé | Consulte la demande de réservation. |
+| A16 | Personnel autorisé | Vérifie la prestation et les ressources nécessaires. |
+| A17 | Personnel autorisé | Accepte ou refuse la demande. |
+| A18 | Système | Met à jour le statut de la réservation. |
+| A19 | Système | Informe le client de la décision, selon des modalités à confirmer. |
+
+Si la demande est acceptée :
+
+- La réservation devient confirmée.
+- Le rendez-vous est intégré au planning confirmé.
+- Un rappel par SMS est prévu 24 heures avant le rendez-vous.
+
+Si la demande est refusée :
+
+- La réservation prend le statut « Refusée ».
+- Le client est informé du refus.
+- Aucun rappel de rendez-vous n'est programmé.
+
+Les modalités de blocage du créneau pendant l'attente de validation
+restent à définir.
+
+### 6.2.4. Scénarios d'exception
+
+| ID | Situation | Comportement attendu |
+|---|---|---|
+| EX01 | Aucun créneau disponible pour la date sélectionnée. | Le système invite le client à sélectionner une autre date. |
+| EX02 | Un champ obligatoire est vide. | Le système empêche la validation et indique le champ concerné. |
+| EX03 | Une information saisie est invalide. | Le système affiche un message d'erreur compréhensible. |
+| EX04 | Le créneau sélectionné n'est plus disponible au moment de la validation. | Le système refuse la réservation et propose de sélectionner un autre créneau. |
+| EX05 | Une prestation autre que les pneus est sélectionnée pour un samedi. | Le système ne propose aucun créneau pour cette prestation. |
+| EX06 | Une erreur technique empêche l'enregistrement. | Le système informe le client que la réservation n'a pas abouti et lui permet de réessayer. |
+| EX07 | L'e-mail de confirmation ne peut pas être envoyé. | La réservation enregistrée reste valide et l'échec de notification peut être identifié par le personnel. |
+| EX08 | Le client souhaite annuler son rendez-vous. | Le système indique que toute annulation doit être effectuée par téléphone. |
+
+Les comportements détaillés des scénarios d'exception sont des
+propositions de conception à valider.
+
+## 6.3. Diagramme du parcours de réservation
+
+```mermaid
+flowchart TD
+    A([Début]) --> B[Accéder au site]
+    B --> C[Sélectionner une prestation]
+    C --> D[Consulter les créneaux disponibles]
+    D --> E{Créneau disponible ?}
+
+    E -->|Non| F[Sélectionner une autre date]
+    F --> D
+
+    E -->|Oui| G[Sélectionner un créneau]
+    G --> H[Encoder les coordonnées]
+    H --> I[Encoder les informations du véhicule]
+    I --> J[Consulter le récapitulatif]
+    J --> K[Valider la réservation]
+
+    K --> L{Informations valides ?}
+    L -->|Non| M[Afficher les erreurs]
+    M --> H
+
+    L -->|Oui| N{Créneau toujours disponible ?}
+    N -->|Non| D
+
+    N -->|Oui| O[Enregistrer la réservation]
+    O --> P[Générer un identifiant unique]
+    P --> Q{Durée supérieure à 1 heure ?}
+
+    Q -->|Non| R[Confirmer automatiquement]
+    Q -->|Oui| S[En attente de validation]
+
+    S --> T[Envoyer un accusé de réception]
+    T --> U[Examen par le personnel autorisé]
+    U --> V{Demande acceptée ?}
+
+    V -->|Non| W[Refuser la réservation]
+    W --> X[Informer le client du refus]
+    X --> Z([Fin])
+
+    V -->|Oui| R
+    R --> Y[Envoyer la confirmation]
+    Y --> AA[Programmer le rappel SMS]
+    AA --> Z
+```
+
+Les notifications relatives à l'acceptation et au refus d'une demande
+sont proposées par l'équipe d'analyse. Leur contenu et leur canal
+restent à confirmer.
+
+## 6.4. Wireframes
+
+### 6.4.1. Principes ergonomiques
+
+Les wireframes sont conçus en basse fidélité afin de représenter
+l'organisation des écrans indépendamment de leur identité graphique.
+
+Les principes retenus sont les suivants :
+
+- Approche mobile-first.
+- Interface responsive.
+- Parcours de réservation en trois étapes.
+- Indicateur de progression.
+- Boutons suffisamment grands et lisibles.
+- Textes simples et compréhensibles.
+- Limitation du nombre de champs à compléter.
+- Absence de création de compte.
+- Affichage des prix et des durées.
+- Possibilité de revenir à l'étape précédente.
+- Conservation des informations déjà saisies lors du retour en arrière.
+- Affichage clair du statut final de la réservation.
+
+### 6.4.2. Écran 1 – Sélection de la prestation
+
+**Identifiant :** WF01
+
+**Objectif :** permettre au client de sélectionner une prestation.
+
+```text
++----------------------------------------+
+| Garage Lambert & Fils             Menu |
++----------------------------------------+
+|                                        |
+| [1. Prestation] - 2. Date - 3. Infos   |
+|                                        |
+| Choisir une prestation                 |
+|                                        |
+| +------------------------------------+ |
+| | ( ) Petit entretien                | |
+| |     A partir de 120 EUR            | |
+| |     Duree : 1 h                    | |
+| +------------------------------------+ |
+|                                        |
+| +------------------------------------+ |
+| | ( ) Grand entretien                | |
+| |     A partir de 280 EUR            | |
+| |     Duree : 2 a 3 h                | |
+| |     Validation necessaire          | |
+| +------------------------------------+ |
+|                                        |
+| +------------------------------------+ |
+| | ( ) Changement de pneus            | |
+| |     60 EUR + pneus                 | |
+| |     Duree : 45 min                 | |
+| +------------------------------------+ |
+|                                        |
+| Autres prestations...                  |
+|                                        |
+| [              Continuer             ] |
+|                                        |
++----------------------------------------+
+```
+
+#### Éléments de l'écran
+
+| Élément | Description |
+|---|---|
+| En-tête | Identification du garage et navigation principale. |
+| Indicateur de progression | Affiche l'étape actuelle du parcours. |
+| Liste des prestations | Présente les interventions réservables. |
+| Prix | Affiche le prix fixe ou indicatif de chaque prestation. |
+| Durée | Affiche la durée prévue de l'intervention. |
+| Indication de validation | Informe le client lorsqu'une validation manuelle est nécessaire. |
+| Sélection | Permet de sélectionner une seule prestation. |
+| Bouton Continuer | Permet d'accéder à la sélection du créneau. |
+
+#### Comportements attendus
+
+- Une seule prestation peut être sélectionnée.
+- Le bouton Continuer est désactivé tant qu'aucune prestation
+  n'est sélectionnée.
+- Les prestations nécessitant une validation manuelle sont identifiées.
+- Les prix indicatifs sont distingués des prix fixes.
+- Les prestations indisponibles ne peuvent pas être réservées.
+
+**Exigences associées :** EF-01, EF-02, EF-05, EF-09, EF-12.
+
+**Règles associées :** RG02, RG05, RG06.
+
+### 6.4.3. Écran 2 – Sélection du créneau
+
+**Identifiant :** WF02
+
+**Objectif :** permettre au client de sélectionner une date et une
+heure compatibles avec la prestation choisie.
+
+```text
++----------------------------------------+
+| Garage Lambert & Fils                  |
++----------------------------------------+
+|                                        |
+| 1. Prestation - [2. Date] - 3. Infos   |
+|                                        |
+| Choisir un rendez-vous                 |
+|                                        |
+| Petit entretien                        |
+| Duree : 1 h                            |
+| Prix : a partir de 120 EUR             |
+|                                        |
+| +------------------------------------+ |
+| |       <     Mars 2027     >        | |
+| |                                    | |
+| | Lu  Ma  Me  Je  Ve  Sa  Di          | |
+| |  1   2   3   4   5   6   7          | |
+| |  8   9  10  11  12  13  14          | |
+| |[15] 16  17  18  19  20  21          | |
+| | 22  23  24  25  26  27  28          | |
+| | 29  30  31                          | |
+| +------------------------------------+ |
+|                                        |
+| Lundi 15 mars                          |
+|                                        |
+| Creneaux disponibles :                 |
+|                                        |
+| [08:00]  [09:00]  [10:30]             |
+| [14:00]  [15:00]  [16:00]             |
+|                                        |
+| [ Retour ]         [ Continuer ]       |
+|                                        |
++----------------------------------------+
+```
+
+#### Éléments de l'écran
+
+| Élément | Description |
+|---|---|
+| Récapitulatif | Rappelle la prestation sélectionnée, son prix et sa durée. |
+| Calendrier | Permet de sélectionner une date. |
+| Navigation du calendrier | Permet de changer de mois. |
+| Créneaux disponibles | Affiche les heures compatibles avec la prestation. |
+| Message d'information | Informe le client des contraintes éventuelles. |
+| Bouton Retour | Permet de modifier la prestation sélectionnée. |
+| Bouton Continuer | Permet d'accéder au formulaire de réservation. |
+
+#### Comportements attendus
+
+- Les dates passées ne peuvent pas être sélectionnées.
+- Les jours de fermeture ne peuvent pas être réservés.
+- Seuls les créneaux compatibles avec la prestation et les
+  ressources disponibles sont proposés.
+- Les horaires d'ouverture sont respectés.
+- Le samedi matin est exclusivement réservé aux pneus.
+- Les règles saisonnières sont prises en compte.
+- Les interventions importantes font l'objet d'une indication
+  concernant le dépôt matinal du véhicule.
+- Le bouton Continuer est désactivé tant qu'aucun créneau
+  n'est sélectionné.
+
+**Exigences associées :** EF-03, EF-06, EF-17, EF-19,
+EF-24 à EF-30, EF-32 à EF-35.
+
+**Règles associées :** RG12 à RG15, RG17 à RG21.
+
+### 6.4.4. Écran 3 – Informations et validation
+
+**Identifiant :** WF03
+
+**Objectif :** collecter les informations nécessaires et permettre
+au client de finaliser sa réservation.
+
+```text
++----------------------------------------+
+| Garage Lambert & Fils                  |
++----------------------------------------+
+|                                        |
+| 1. Prestation - 2. Date - [3. Infos]   |
+|                                        |
+| Finaliser la reservation               |
+|                                        |
+| +------------------------------------+ |
+| | Petit entretien                    | |
+| | Lundi 15 mars 2027 - 09:00         | |
+| | Duree : 1 h                        | |
+| | Prix : a partir de 120 EUR         | |
+| +------------------------------------+ |
+|                                        |
+| Vos coordonnees                        |
+|                                        |
+| Prenom *                               |
+| [                                    ] |
+| Nom *                                  |
+| [                                    ] |
+| Telephone *                            |
+| [                                    ] |
+| Adresse e-mail *                       |
+| [                                    ] |
+|                                        |
+| Votre vehicule                         |
+|                                        |
+| Marque *                               |
+| [                                    ] |
+| Modele *                               |
+| [                                    ] |
+|                                        |
+| Politique de confidentialite           |
+|                                        |
+| Annulation uniquement par telephone.  |
+|                                        |
+| [ Retour ]      [ Reserver ]           |
+|                                        |
++----------------------------------------+
+```
+
+#### Éléments de l'écran
+
+| Élément | Description |
+|---|---|
+| Récapitulatif | Affiche la prestation, la date, l'heure, la durée et le prix. |
+| Prénom | Champ obligatoire. |
+| Nom | Champ obligatoire. |
+| Téléphone | Champ obligatoire, utilisé notamment pour le rappel SMS. |
+| Adresse e-mail | Champ proposé comme obligatoire pour envoyer la confirmation. |
+| Marque | Champ obligatoire. |
+| Modèle | Champ obligatoire. |
+| Politique de confidentialité | Permet de consulter les informations relatives au traitement des données personnelles. |
+| Information d'annulation | Rappelle que les annulations sont uniquement possibles par téléphone. |
+| Bouton Retour | Permet de modifier le créneau sélectionné. |
+| Bouton Réserver | Soumet la réservation au système. |
+
+#### Comportements attendus
+
+- Les champs obligatoires doivent être complétés.
+- Les informations saisies doivent être valides.
+- Le client peut consulter le récapitulatif avant validation.
+- Le système vérifie à nouveau la disponibilité du créneau
+  avant d'enregistrer la réservation.
+- Une réservation valide reçoit un identifiant unique.
+- Le système affiche le statut de la réservation.
+- Un e-mail contenant l'identifiant est envoyé au client.
+
+Pour une intervention nécessitant une validation manuelle, le
+bouton Réserver peut être remplacé par Envoyer ma demande.
+
+Le numéro de châssis n'est pas demandé dans ce formulaire.
+L'hypothèse retenue est qu'il sera enregistré ultérieurement
+par le personnel du garage.
+
+**Exigences associées :** EF-04, EF-07 à EF-10, EF-12 à EF-14,
+EF-17, EF-48, EF-49.
+
+**Règles associées :** RG01 à RG08, RG12, RG27.
+
+## 6.5. Résultat de la réservation
+
+Après la validation du troisième écran, deux résultats sont possibles.
+
+Il s'agit de deux états de résultat du parcours, et non de wireframes
+supplémentaires.
+
+### 6.5.1. Réservation confirmée
+
+Le système affiche :
+
+- Un message de confirmation.
+- L'identifiant unique de réservation.
+- La prestation sélectionnée.
+- La date et l'heure du rendez-vous.
+- La durée prévue.
+- Le prix fixe ou indicatif.
+- Le véhicule concerné.
+- L'information concernant l'envoi du rappel SMS.
+- Les modalités d'annulation par téléphone.
+
+Exemple de message :
+
+> Votre rendez-vous est confirmé.
+>
+> Vous recevrez un e-mail contenant les informations de votre
+> réservation ainsi qu'un rappel par SMS 24 heures avant votre
+> rendez-vous.
+>
+> Pour toute annulation, veuillez contacter le garage par téléphone.
+
+### 6.5.2. Réservation en attente de validation
+
+Le système affiche :
+
+- Un message indiquant que la demande a été enregistrée.
+- L'identifiant unique de réservation.
+- La prestation sélectionnée.
+- La date et l'heure demandées.
+- Le statut « En attente de validation ».
+- Une information précisant que le rendez-vous n'est pas encore confirmé.
+
+Exemple de message :
+
+> Votre demande de rendez-vous a bien été enregistrée.
+>
+> Cette intervention nécessite une validation par notre équipe.
+> Votre rendez-vous n'est pas encore confirmé.
+>
+> Vous serez informé lorsque votre demande aura été traitée.
+
+Le canal utilisé pour informer le client de la décision du garage
+reste à confirmer.
+
+## 6.6. Navigation entre les écrans
+
+```mermaid
+flowchart LR
+    A[WF01 - Prestation] -->|Continuer| B[WF02 - Créneau]
+    B -->|Retour| A
+    B -->|Continuer| C[WF03 - Informations]
+    C -->|Retour| B
+    C -->|Réserver| D{Validation nécessaire ?}
+    D -->|Non| E[Réservation confirmée]
+    D -->|Oui| F[En attente de validation]
+```
+
+## 6.7. Traçabilité
+
+| Écran | Fonctionnalités principales | Exigences associées |
+|---|---|---|
+| WF01 | Consultation et sélection des prestations | EF-01, EF-02, EF-05, EF-09, EF-12 |
+| WF02 | Consultation des disponibilités et sélection du créneau | EF-03, EF-06, EF-17, EF-19, EF-24 à EF-30, EF-32 à EF-35 |
+| WF03 | Encodage des informations et réservation | EF-04, EF-07 à EF-10, EF-12 à EF-14, EF-17, EF-48, EF-49 |
+| Résultat | Confirmation ou attente de validation | EF-10, EF-12 à EF-14, EF-48 à EF-50 |
+
+## 6.8. Hypothèses et décisions de conception
+
+| ID | Sujet | Hypothèse ou décision proposée |
+|---|---|---|
+| HP01 | Nombre d'étapes | Le parcours est divisé en trois étapes afin de simplifier la réservation. |
+| HP02 | Mobile-first | Les écrans sont conçus en priorité pour les smartphones. |
+| HP03 | Adresse e-mail | L'adresse e-mail est considérée comme obligatoire afin de permettre l'envoi de la confirmation. |
+| HP04 | Numéro de châssis | Le numéro de châssis est enregistré ultérieurement par le personnel du garage. |
+| HP05 | Disponibilité | Le créneau est vérifié une seconde fois lors de la validation finale. |
+| HP06 | Blocage temporaire | Aucun mécanisme définitif de blocage temporaire n'est retenu à ce stade. |
+| HP07 | Validation automatique | Les interventions d'une heure ou moins sont automatiquement confirmées si les ressources nécessaires sont disponibles. |
+| HP08 | Notification de décision | Le client est informé de l'acceptation ou du refus de sa demande. Le canal reste à définir. |
+| HP09 | Retour en arrière | Les informations déjà saisies sont conservées lors de la navigation entre les étapes. |
+| HP10 | Confidentialité | Une information relative au traitement des données personnelles est accessible depuis le formulaire. |
+| HP11 | Données des maquettes | Les dates, horaires et coordonnées illustrés sont fictifs. |
+| HP12 | Identité graphique | Les maquettes sont volontairement neutres en attendant la validation d'une charte graphique. |
+
+Ces hypothèses et décisions de conception doivent être validées
+avant le développement définitif.
+
+## 6.9. Traçabilité de l'utilisation de l'IA
+
+### Sources utilisées
+
+- Demande client – Garage Lambert & Fils.
+- 2. Questions au client et compte rendu.md.
+- 2. annexe réponses additionnelles.md.
+- 3. Périmètre du projet.
+- 4. Acteurs et exigences.
+- 5. Règles de gestion.
+
+### Contribution de l'IA
+
+- Identification du parcours utilisateur principal.
+- Description du scénario nominal.
+- Description du scénario alternatif avec validation manuelle.
+- Identification des scénarios d'exception.
+- Création des diagrammes de parcours et de navigation.
+- Proposition de trois wireframes.
+- Création d'un prototype interactif de démonstration.
+- Association des écrans aux exigences fonctionnelles.
+- Identification des hypothèses de conception.
+
+### Contribution du groupe (à compléter)
+
+- Vérification du parcours utilisateur.
+- Relecture et correction des scénarios.
+- Adaptation des wireframes.
+- Vérification de la cohérence avec les règles de gestion.
+- Validation des choix ergonomiques.
+- Validation des hypothèses.
+- Présentation des wireframes au client.

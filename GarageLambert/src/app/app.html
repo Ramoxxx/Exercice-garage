@@ -24,9 +24,11 @@
     <a href="#prestations">Nos services</a>
     <a href="#pinups">La team</a>
     <a href="#contact">Contact</a>
+    <a href="/login">Équipe</a>
+    <a class="planning-trigger" href="/atelier">Planning atelier <span aria-hidden="true">🛠️</span></a>
   </nav>
 
-  <a class="header-cta" href="#prestations"><span>Vroum vroum !</span><span aria-hidden="true">➜</span></a>
+  <button class="header-cta" type="button" (click)="openBooking()"><span>Vroum vroum !</span><span aria-hidden="true">➜</span></button>
 </header>
 
 <main>
@@ -37,7 +39,7 @@
       <h1>DU<br /><span class="title-pink">CHROME.</span><br />DU BRUIT.<br /><span class="title-outline">ET ÇA REPART !</span></h1>
       <p class="hero-intro">À Namur, on bichonne ta bagnole avec le cœur, la clé de 12 et juste ce qu'il faut de paillettes.</p>
       <div class="hero-actions">
-        <a class="button button-yellow" href="#prestations">Voir nos prestations <span aria-hidden="true">➜</span></a>
+        <button class="button button-yellow" type="button" (click)="openBooking()">Réserver un créneau <span aria-hidden="true">➜</span></button>
         <a class="hero-secondary" href="#pinups">Rencontrer la team <span aria-hidden="true">♥</span></a>
       </div>
       <div class="hero-disclaimer"><span aria-hidden="true">✦</span> Six mécanos. Zéro pneu laissé pour compte.</div>
@@ -118,9 +120,10 @@
       <article class="service-card card-oil">
         <div class="service-topline"><span>01 · LE CLASSIQUE</span><span class="service-icon" aria-hidden="true">🛠️</span></div>
         <div class="service-illustration illustration-maintenance" aria-hidden="true"><span>🚘</span><i>✦</i></div>
-        <h3>Entretien &amp; révision</h3>
-        <p>Vidange, contrôles et bons soins pour avaler les kilomètres en beauté.</p>
-        <div class="service-meta"><span>Selon ton véhicule</span><span>Tarif confirmé avant réservation</span></div>
+        <h3>Vidange &amp; entretien courant</h3>
+        <p>Entretien courant et contrôles essentiels pour avaler les kilomètres en beauté.</p>
+        <div class="service-meta"><span>89 € · 1 heure</span><span>Tarif fictif pour l'exercice</span></div>
+        <button class="service-book-button" type="button" (click)="openBooking('vidange')">Choisir cette prestation <span aria-hidden="true">➜</span></button>
         <span class="card-corner">VROUM !</span>
       </article>
 
@@ -129,7 +132,8 @@
         <div class="service-illustration illustration-tyres" aria-hidden="true"><span>🛞</span><i>✦</i></div>
         <h3>Pneus de saison</h3>
         <p>La gomme qui va bien, montée en un éclair pendant les journées pneus.</p>
-        <div class="service-meta"><span>30 minutes</span><span>Samedi matin disponible</span></div>
+        <div class="service-meta"><span>49 € · 30 minutes</span><span>Samedi matin en saison</span></div>
+        <button class="service-book-button" type="button" (click)="openBooking('pneus')">Choisir cette prestation <span aria-hidden="true">➜</span></button>
         <span class="card-corner">ÇA GLISSE !</span>
       </article>
 
@@ -138,11 +142,21 @@
         <div class="service-illustration illustration-care" aria-hidden="true"><span>🏎️</span><i>✦</i></div>
         <h3>Diagnostic &amp; conseils</h3>
         <p>Un bruit bizarre ? On cherche d'où ça vient, sans tourner autour du pot.</p>
-        <div class="service-meta"><span>On en parle ensemble</span><span>Durée selon intervention</span></div>
+        <div class="service-meta"><span>45 € · 45 minutes</span><span>Tarif fictif pour l'exercice</span></div>
+        <button class="service-book-button" type="button" (click)="openBooking('diagnostic')">Choisir cette prestation <span aria-hidden="true">➜</span></button>
         <span class="card-corner">BIP BIP !</span>
       </article>
+      <article class="service-card card-complete">
+        <div class="service-topline"><span>04 · LE GRAND TOUR</span><span class="service-icon" aria-hidden="true">🏁</span></div>
+        <div class="service-illustration illustration-complete" aria-hidden="true"><span>🏎️</span><i>✦</i></div>
+        <h3>Entretien complet</h3>
+        <p>Une révision complète, avec le temps nécessaire pour faire le tour.</p>
+        <div class="service-meta"><span>179 € · 2 heures</span><span>Confirmation manuelle</span></div>
+        <button class="service-book-button" type="button" (click)="openBooking('entretien-complet')">Choisir cette prestation <span aria-hidden="true">➜</span></button>
+        <span class="card-corner">À FOND !</span>
+      </article>
     </div>
-    <p class="price-note"><span aria-hidden="true">★</span> Le tarif dépend de ta voiture : on te le confirme avant la réservation.</p>
+    <p class="price-note"><span aria-hidden="true">★</span> Tarifs fictifs créés pour l'exercice. Les interventions de plus d'une heure nécessitent une validation manuelle.</p>
   </section>
 
   <section class="seasonal">
@@ -155,7 +169,7 @@
       <p>Mars, avril, octobre et novembre : deux ponts réservés aux pneus. Le samedi matin aussi, c'est gomme only !</p>
       <span class="seasonal-duration"><span aria-hidden="true">⏱</span> 30 min chrono par rendez-vous</span>
     </div>
-    <a class="seasonal-link" href="#contact" aria-label="Voir les prestations pneus">➜</a>
+    <button class="seasonal-link" type="button" (click)="openBooking('pneus')" aria-label="Réserver un rendez-vous pneus">➜</button>
   </section>
 
   <section class="visit section-wrap" id="contact">
@@ -163,7 +177,7 @@
       <p class="eyebrow eyebrow-dark">Prêt·e à faire vrombir tout ça ?</p>
       <h2>ON FAIT ÇA<br /><span>EN TROIS TOURS !</span></h2>
       <p>Choisis ta prestation et on t'aide à trouver le bon moment. Pour les interventions de plus d'une heure, l'équipe confirme le rendez-vous.</p>
-      <a class="button button-black" href="#prestations">Revoir le menu <span aria-hidden="true">➜</span></a>
+      <button class="button button-black" type="button" (click)="openBooking()">Réserver maintenant <span aria-hidden="true">➜</span></button>
     </div>
     <div class="visit-steps">
       <div class="visit-step"><span class="step-number">01</span><div><h3>Tu choisis ton arrêt au stand</h3><p>Une prestation adaptée à ta voiture, pas à la voiture du voisin.</p></div><span class="step-spark">★</span></div>
@@ -179,5 +193,150 @@
     <span class="brand-copy"><strong>Garage Lambert</strong><span>&amp; Fils · Namur</span></span>
   </a>
   <span class="footer-message">DU CHROME. DU BRUIT. ET ÇA REPART !</span>
+  <a class="footer-planning" href="/atelier">Planning atelier · démo</a>
   <span class="footer-location">NAMUR, BELGIQUE <span aria-hidden="true">★</span></span>
 </footer>
+
+@if (isBookingOpen) {
+  <div class="booking-overlay" role="presentation" (click)="closeBooking()">
+    <section
+      class="booking-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="booking-title"
+      (click)="$event.stopPropagation()"
+    >
+      <div class="booking-heading">
+        <div>
+          <span class="booking-kicker">RÉSERVATION · MODE DÉMO</span>
+          <h2 id="booking-title">On cale ton arrêt au stand !</h2>
+        </div>
+        <button class="booking-close" type="button" aria-label="Fermer la réservation" (click)="closeBooking()">×</button>
+      </div>
+
+      <div class="booking-demo-notice">Tarifs fictifs pour l'exercice — la réservation est enregistrée dans la base SQLite locale, sans notification.</div>
+
+      @if (bookingStep < 3) {
+        <ol class="booking-progress" aria-label="Étapes de réservation">
+          <li [class.active]="bookingStep === 1"><span>1</span> Prestation &amp; créneau</li>
+          <li [class.active]="bookingStep === 2"><span>2</span> Tes coordonnées</li>
+        </ol>
+      }
+      @if (bookingStep === 1) {
+        <div class="booking-step">
+          <h3>Choisis ta prestation</h3>
+          <div class="booking-services">
+            @for (service of services; track service.id) {
+              <button
+                class="booking-service"
+                [class.selected]="selectedServiceId === service.id"
+                [attr.aria-pressed]="selectedServiceId === service.id"
+                type="button"
+                (click)="selectService(service.id)"
+              >
+                <span class="booking-service-name">{{ service.name }}</span>
+                <span class="booking-service-details">{{ service.price }} € · {{ service.durationMinutes }} min</span>
+              </button>
+            }
+          </div>
+
+          <div class="booking-field">
+            <label for="booking-date">Date disponible</label>
+            <select id="booking-date" [ngModel]="selectedDate" (ngModelChange)="selectDate($event)">
+              @for (day of bookingDateOptions; track day.value) {
+                <option [value]="day.value">{{ day.label }}</option>
+              }
+            </select>
+            @if (selectedServiceId === 'pneus') {
+              <small>Créneaux pneus le samedi matin, pendant les mois de saison.</small>
+            }
+          </div>
+
+          <fieldset class="booking-times">
+            <legend>Heure disponible</legend>
+            @if (isAvailabilityLoading) {
+              <p class="api-feedback">Chargement des créneaux…</p>
+            } @else if (availableTimes.length === 0) {
+              <p class="api-feedback">{{ availabilityMessage || 'Aucun créneau disponible pour cette date.' }}</p>
+            } @else {
+              <div class="time-options">
+                @for (time of availableTimes; track time) {
+                  <button
+                    type="button"
+                    [class.selected]="selectedTime === time"
+                    [attr.aria-pressed]="selectedTime === time"
+                    (click)="selectedTime = time"
+                  >{{ time }}</button>
+                }
+              </div>
+            }
+          </fieldset>
+
+          <div class="booking-summary-line">
+            <span>{{ selectedService.name }}</span>
+            <strong>{{ selectedService.price }} €</strong>
+          </div>
+          @if (bookingError) {
+            <p class="api-feedback api-error" role="alert">{{ bookingError }}</p>
+          }
+          <button class="booking-next" type="button" [disabled]="!selectedDate || !selectedTime || isAvailabilityLoading" (click)="goToCustomerDetails()">
+            Continuer <span aria-hidden="true">➜</span>
+          </button>
+        </div>
+      }
+
+      @if (bookingStep === 2) {
+        <form class="booking-step customer-form" #customerForm="ngForm" (ngSubmit)="confirmBooking()">
+          <h3>Tes coordonnées et ta voiture</h3>
+          <div class="form-grid">
+            <label>Prénom
+              <input name="firstName" [(ngModel)]="firstName" autocomplete="given-name" required />
+            </label>
+            <label>Nom
+              <input name="lastName" [(ngModel)]="lastName" autocomplete="family-name" required />
+            </label>
+            <label class="form-wide">Téléphone
+              <input name="phone" type="tel" [(ngModel)]="phone" autocomplete="tel" required />
+            </label>
+            <label>Marque du véhicule
+              <input name="vehicleMake" [(ngModel)]="vehicleMake" autocomplete="off" required />
+            </label>
+            <label>Modèle
+              <input name="vehicleModel" [(ngModel)]="vehicleModel" autocomplete="off" required />
+            </label>
+          </div>
+          <div class="booking-summary-line">
+            <span>{{ selectedDateLabel }} · {{ selectedTime }} · {{ selectedService.durationMinutes }} min</span>
+            <strong>{{ selectedService.price }} €</strong>
+          </div>
+          @if (bookingError) {
+            <p class="api-feedback api-error" role="alert">{{ bookingError }}</p>
+          }
+          <div class="booking-form-actions">
+            <button class="booking-back" type="button" (click)="returnToAvailability()">← Retour</button>
+            <button class="booking-next" type="submit" [disabled]="customerForm.invalid || isBookingLoading">
+              {{ isBookingLoading ? 'Envoi en cours…' : 'Valider la réservation' }}
+            </button>
+          </div>
+        </form>
+      }
+
+      @if (bookingStep === 3) {
+        <div class="booking-confirmation">
+          <span class="confirmation-star" aria-hidden="true">{{ bookingStatus === 'confirmed' ? '★' : '⏳' }}</span>
+          @if (bookingStatus === 'confirmed') {
+            <p class="booking-kicker">C'EST DANS LA POCHE !</p>
+            <h3>Ton rendez-vous est confirmé.</h3>
+          } @else {
+            <p class="booking-kicker">ON VÉRIFIE LE PLANNING</p>
+            <h3>Ta demande attend la validation de l'équipe.</h3>
+          }
+          <p>{{ selectedService.name }} · {{ selectedDateLabel }} à {{ selectedTime }}</p>
+          <div class="reservation-id"><span>TON NUMÉRO DE RÉSERVATION</span><strong>{{ bookingId }}</strong></div>
+          <p class="confirmation-note">Réservation enregistrée dans la base locale. Aucun e-mail ni SMS n'est envoyé.</p>
+          <button class="booking-next" type="button" (click)="closeBooking()">Retour au garage</button>
+        </div>
+      }
+    </section>
+  </div>
+}

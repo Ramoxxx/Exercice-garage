@@ -1,0 +1,64 @@
+<div class="account-top-stripe"></div>
+<main class="account-shell">
+  <header class="account-header">
+    <a class="account-brand" href="/">GARAGE LAMBERT <span>&amp; FILS</span></a>
+    <nav>
+      @if (user?.role === 'admin') {
+        <a href="/atelier">Planning atelier</a>
+        <a href="/admin/utilisateurs">Utilisateurs</a>
+      }
+      <button type="button" class="account-link-button" (click)="logout()">Déconnexion</button>
+    </nav>
+  </header>
+
+  <section class="account-panel">
+    <p class="account-eyebrow">ESPACE PERSONNEL</p>
+    <h1>Mon compte</h1>
+    <p class="account-intro">Tu peux modifier tes informations et ton mot de passe.</p>
+
+    @if (isLoading) {
+      <p class="account-state">Chargement du compte…</p>
+    } @else {
+      @if (errorMessage) {
+        <p class="account-error" role="alert">{{ errorMessage }}</p>
+      }
+      @if (successMessage) {
+        <p class="account-success" role="status">{{ successMessage }}</p>
+      }
+      <form (ngSubmit)="save()" #accountForm="ngForm">
+        <label>
+          Nom affiché
+          <input name="displayName" [(ngModel)]="displayName" required maxlength="100" />
+        </label>
+        <label>
+          Adresse e-mail
+          <input
+            type="email"
+            name="email"
+            [(ngModel)]="email"
+            autocomplete="email"
+            required
+          />
+        </label>
+        <label>
+          Nouveau mot de passe
+          <input
+            type="password"
+            name="newPassword"
+            [(ngModel)]="newPassword"
+            autocomplete="new-password"
+            minlength="12"
+            maxlength="128"
+            placeholder="Laisser vide pour ne pas le modifier"
+          />
+          <small>Au moins 12 caractères si tu le changes.</small>
+        </label>
+        <div class="account-form-actions">
+          <button class="account-primary" type="submit" [disabled]="accountForm.invalid || isSaving">
+            {{ isSaving ? 'Enregistrement…' : 'Enregistrer mes modifications' }}
+          </button>
+        </div>
+      </form>
+    }
+  </section>
+</main>

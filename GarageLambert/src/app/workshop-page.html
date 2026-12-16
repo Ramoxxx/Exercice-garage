@@ -1,0 +1,143 @@
+<div class="workshop-top-stripe" aria-hidden="true"></div>
+<header class="workshop-header">
+  <a class="workshop-brand" href="/" aria-label="Retour au Garage Lambert">
+    <span class="workshop-brand-mark" aria-hidden="true">GL</span>
+    <span><strong>Garage Lambert</strong><small>Atelier · Namur</small></span>
+  </a>
+  <div class="workshop-header-actions">
+    <a class="back-to-site" href="/admin/utilisateurs">Utilisateurs</a>
+    <a class="back-to-site" href="/compte">Mon compte</a>
+    <a class="back-to-site" href="/">← Site public</a>
+  </div>
+</header>
+
+<main class="workshop-main">
+  <section class="workshop-title-row">
+    <div>
+      <p class="workshop-eyebrow">GESTION DE L'ATELIER</p>
+      <h1>Planning des rendez-vous</h1>
+      <p class="workshop-subtitle">Consulte les demandes et mets à jour leur statut.</p>
+    </div>
+    <button class="refresh-button" type="button" (click)="refresh()" [disabled]="isLoading">
+      <span aria-hidden="true">↻</span> Actualiser
+    </button>
+  </section>
+
+  <div class="demo-notice">
+    <span aria-hidden="true">ⓘ</span>
+    Espace réservé aux administrateurs connectés.
+  </div>
+
+  <section class="workshop-stats" aria-label="Résumé du planning">
+    <article class="stat-card">
+      <span class="stat-label">Total des rendez-vous</span>
+      <strong>{{ reservations.length }}</strong>
+    </article>
+    <article class="stat-card stat-pending">
+      <span class="stat-label">À valider</span>
+      <strong>{{ pendingCount }}</strong>
+    </article>
+    <article class="stat-card stat-confirmed">
+      <span class="stat-label">Confirmés</span>
+      <strong>{{ confirmedCount }}</strong>
+    </article>
+  </section>
+
+  <section class="reservation-panel">
+    <div class="panel-heading">
+      <div>
+        <h2>Rendez-vous</h2>
+        <p>{{ filteredReservations.length }} résultat(s)</p>
+      </div>
+      <div class="planning-filters">
+        <label>
+          <span class="visually-hidden">Filtrer par date</span>
+          <input type="date" [(ngModel)]="selectedDate" />
+        </label>
+        <label>
+          <span class="visually-hidden">Rechercher un rendez-vous</span>
+          <input
+            type="search"
+            [(ngModel)]="searchText"
+            placeholder="Client, véhicule, ID…"
+          />
+        </label>
+      </div>
+    </div>
+
+    @if (errorMessage) {
+      <p class="workshop-error" role="alert">{{ errorMessage }}</p>
+    }
+
+    @if (isLoading) {
+      <div class="workshop-state">Chargement du planning…</div>
+    } @else if (!errorMessage && reservations.length === 0) {
+      <div class="workshop-state workshop-empty">
+        <span aria-hidden="true">🏁</span>
+        <h3>Aucun rendez-vous pour le moment</h3>
+        <p>Les réservations créées depuis le site public apparaîtront ici.</p>
+      </div>
+    } @else if (!isLoading && !errorMessage && filteredReservations.length === 0) {
+      <div class="workshop-state">Aucun rendez-vous ne correspond à ces filtres.</div>
+    } @else if (!isLoading && !errorMessage) {
+      <div class="reservation-list">
+        @for (reservation of filteredReservations; track reservation.id) {
+          <article class="reservation-card">
+            <div class="reservation-main">
+              <div class="reservation-time">
+                <strong>{{ reservation.start_time }}</strong>
+                <span>{{ reservation.appointment_date }}</span>
+              </div>
+              <div class="reservation-description">
+                <div class="reservation-heading">
+                  <h3>{{ reservation.service_name }}</h3>
+                  <span
+                    class="status-badge"
+                    [class.status-pending]="reservation.status === 'pending'"
+                    [class.status-confirmed]="reservation.status === 'confirmed'"
+                    [class.status-rejected]="reservation.status === 'rejected'"
+                    [class.status-cancelled]="reservation.status === 'cancelled'"
+                  >
+                    {{ statusLabel(reservation.status) }}
+                  </span>
+                </div>
+                <p class="client-name">{{ reservation.first_name }} {{ reservation.last_name }}</p>
+                <div class="reservation-meta">
+                  <span>{{ reservation.phone }}</span>
+                  <span>{{ reservation.vehicle_make }} {{ reservation.vehicle_model }}</span>
+                  <span>{{ reservation.duration_minutes }} min · {{ reservation.price }} €</span>
+                </div>
+                <code>{{ reservation.id }}</code>
+              </div>
+            </div>
+
+            @if (updatingReservationId === reservation.id) {
+              <p class="update-progress">Mise à jour…</p>
+            } @else if (reservation.status === 'pending') {
+              <div class="reservation-actions">
+                <button
+                  type="button"
+                  class="confirm-action"
+                  (click)="updateStatus(reservation.id, 'confirmed')"
+                >Confirmer</button>
+                <button
+                  type="button"
+                  class="reject-action"
+                  (click)="updateStatus(reservation.id, 'rejected')"
+                >Refuser</button>
+              </div>
+            } @else if (reservation.status === 'confirmed') {
+              <div class="reservation-actions">
+                <button
+                  type="button"
+                  class="cancel-action"
+                  (click)="updateStatus(reservation.id, 'cancelled')"
+                >Enregistrer l'annulation</button>
+              </div>
+            }
+          </article>
+        }
+      </div>
+    }
+  </section>
+</main>

@@ -39,6 +39,12 @@ testem.log
 /typings
 __screenshots__/
 
+# Python
+/.venv/
+/.pytest_cache/
+__pycache__/
+/data/
+
 # System files
 .DS_Store
 Thumbs.db

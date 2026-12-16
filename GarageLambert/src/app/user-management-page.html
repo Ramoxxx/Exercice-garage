@@ -1,0 +1,169 @@
+<div class="account-top-stripe"></div>
+<main class="account-shell">
+  <header class="account-header">
+    <a class="account-brand" href="/">GARAGE LAMBERT <span>&amp; FILS</span></a>
+    <nav>
+      <a href="/atelier">Planning atelier</a>
+      <a href="/compte">Mon compte</a>
+    </nav>
+  </header>
+
+  <section class="account-panel">
+    <p class="account-eyebrow">ADMINISTRATION</p>
+    <h1>Gestion des utilisateurs</h1>
+    <p class="account-intro">
+      Crée les comptes de l’équipe, modifie leurs informations, leur rôle ou leur accès.
+    </p>
+
+    @if (errorMessage) {
+      <p class="account-error" role="alert">{{ errorMessage }}</p>
+    }
+    @if (successMessage) {
+      <p class="account-success" role="status">{{ successMessage }}</p>
+    }
+
+    <section class="user-create-panel">
+      <h2>Créer un compte</h2>
+      <form class="user-form-grid" (ngSubmit)="createAccount()" #createForm="ngForm">
+        <label>
+          Nom affiché
+          <input
+            name="newDisplayName"
+            [(ngModel)]="newUser.display_name"
+            required
+            maxlength="100"
+          />
+        </label>
+        <label>
+          Adresse e-mail
+          <input
+            type="email"
+            name="newEmail"
+            [(ngModel)]="newUser.email"
+            autocomplete="off"
+            required
+          />
+        </label>
+        <label>
+          Mot de passe initial
+          <input
+            type="password"
+            name="newPassword"
+            [(ngModel)]="newUser.password"
+            autocomplete="new-password"
+            minlength="12"
+            maxlength="128"
+            required
+          />
+          <small>Au moins 12 caractères.</small>
+        </label>
+        <label>
+          Rôle
+          <select name="newRole" [(ngModel)]="newUser.role">
+            <option value="user">Utilisateur</option>
+            <option value="admin">Administrateur</option>
+          </select>
+        </label>
+        <button class="account-primary" type="submit" [disabled]="createForm.invalid || isSaving">
+          {{ isSaving ? 'Création…' : 'Créer le compte' }}
+        </button>
+      </form>
+    </section>
+
+    <section class="user-list-panel">
+      <div class="user-list-heading">
+        <h2>Comptes existants</h2>
+        <span>{{ users.length }} compte(s)</span>
+      </div>
+      @if (isLoading) {
+        <p class="account-state">Chargement des comptes…</p>
+      } @else if (users.length === 0) {
+        <p class="account-state">Aucun utilisateur à afficher.</p>
+      } @else {
+        <div class="user-list">
+          @for (user of users; track user.id) {
+            <article class="user-card">
+              @if (editingUserId === user.id) {
+                <form (ngSubmit)="saveUser(user)" #editForm="ngForm">
+                  <div class="user-form-grid">
+                    <label>
+                      Nom affiché
+                      <input
+                        name="editName-{{ user.id }}"
+                        [(ngModel)]="editUser.display_name"
+                        required
+                        maxlength="100"
+                      />
+                    </label>
+                    <label>
+                      Adresse e-mail
+                      <input
+                        type="email"
+                        name="editEmail-{{ user.id }}"
+                        [(ngModel)]="editUser.email"
+                        required
+                      />
+                    </label>
+                    <label>
+                      Nouveau mot de passe
+                      <input
+                        type="password"
+                        name="editPassword-{{ user.id }}"
+                        [(ngModel)]="editUser.password"
+                        minlength="12"
+                        maxlength="128"
+                        placeholder="Vide = inchangé"
+                      />
+                    </label>
+                    <label>
+                      Rôle
+                      <select
+                        name="editRole-{{ user.id }}"
+                        [(ngModel)]="editUser.role"
+                        [disabled]="user.id === currentUserId"
+                      >
+                        <option value="user">Utilisateur</option>
+                        <option value="admin">Administrateur</option>
+                      </select>
+                    </label>
+                    <label class="user-active-toggle">
+                      <input
+                        type="checkbox"
+                        name="editActive-{{ user.id }}"
+                        [(ngModel)]="editUser.is_active"
+                        [disabled]="user.id === currentUserId"
+                      />
+                      Compte actif
+                    </label>
+                  </div>
+                  <div class="user-card-actions">
+                    <button class="account-primary" type="submit" [disabled]="editForm.invalid || isSaving">
+                      Enregistrer
+                    </button>
+                    <button class="account-secondary" type="button" (click)="cancelEdit()">
+                      Annuler
+                    </button>
+                  </div>
+                </form>
+              } @else {
+                <div class="user-card-details">
+                  <strong>{{ user.display_name }}</strong>
+                  <span>{{ user.email }}</span>
+                  <span class="user-role" [class.user-role-admin]="user.role === 'admin'">
+                    {{ user.role === 'admin' ? 'Administrateur' : 'Utilisateur' }}
+                  </span>
+                  <span class="user-state" [class.user-state-inactive]="!user.is_active">
+                    {{ user.is_active ? 'Actif' : 'Désactivé' }}
+                  </span>
+                </div>
+                <button class="account-secondary" type="button" (click)="beginEdit(user)">
+                  Modifier
+                </button>
+              }
+            </article>
+          }
+        </div>
+      }
+    </section>
+  </section>
+</main>

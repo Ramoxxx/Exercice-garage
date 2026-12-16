@@ -1,0 +1,527 @@
+:host {
+  --ink: #1d2924;
+  --muted: #6d7872;
+  --line: #e2e8e4;
+  --surface: #fff;
+  --canvas: #f3f6f4;
+  --forest: #19372c;
+  --pink: #ff32ad;
+  display: block;
+  min-height: 100vh;
+  color: var(--ink);
+  background: var(--canvas);
+  font-family: "Roboto Condensed", "Segoe UI", sans-serif;
+}
+
+.workshop-top-stripe {
+  height: 8px;
+  background: repeating-linear-gradient(135deg, var(--forest) 0 12px, var(--pink) 12px 20px);
+}
+
+.workshop-header {
+  min-height: 76px;
+  padding: 0 max(5%, calc((100% - 1200px) / 2));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
+.workshop-brand,
+.workshop-header-actions {
+  display: flex;
+  align-items: center;
+}
+
+.workshop-brand {
+  gap: 11px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.workshop-brand-mark {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  color: white;
+  background: var(--forest);
+  border: 2px solid var(--pink);
+  border-radius: 50%;
+  font-family: Impact, sans-serif;
+  font-size: 15px;
+}
+
+.workshop-brand strong,
+.workshop-brand small {
+  display: block;
+}
+
+.workshop-brand strong {
+  font-family: Impact, "Arial Black", sans-serif;
+  font-size: 17px;
+  text-transform: uppercase;
+}
+
+.workshop-brand small {
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.workshop-header-actions {
+  gap: 17px;
+}
+
+.demo-badge {
+  padding: 6px 9px;
+  color: #773814;
+  background: #fff0d9;
+  border: 1px solid #e8c291;
+  border-radius: 3px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.back-to-site {
+  color: var(--forest);
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.back-to-site:hover {
+  text-decoration: underline;
+}
+
+.workshop-main {
+  width: min(100% - 40px, 1120px);
+  margin: 0 auto;
+  padding: 43px 0 75px;
+}
+
+.workshop-title-row {
+  margin-bottom: 24px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.workshop-eyebrow {
+  margin: 0 0 9px;
+  color: #7d3eaa;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+
+.workshop-title-row h1 {
+  margin: 0;
+  font-family: Impact, "Arial Black", sans-serif;
+  font-size: clamp(32px, 5vw, 46px);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.workshop-subtitle {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.refresh-button {
+  min-height: 38px;
+  padding: 0 13px;
+  color: white;
+  background: var(--forest);
+  border: 1px solid var(--forest);
+  border-radius: 3px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.refresh-button:hover:not(:disabled) {
+  background: #2e5443;
+}
+
+.refresh-button:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.demo-notice {
+  margin-bottom: 20px;
+  padding: 11px 13px;
+  color: #56665d;
+  background: #e9f1ec;
+  border-left: 3px solid #6f9d7c;
+  font-size: 11px;
+}
+
+.demo-notice span {
+  margin-right: 5px;
+  font-weight: 900;
+}
+
+.workshop-stats {
+  margin-bottom: 24px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 13px;
+}
+
+.stat-card {
+  min-height: 94px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  box-shadow: 0 2px 6px rgb(22 43 32 / 4%);
+}
+
+.stat-label {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.stat-card strong {
+  font-family: Impact, "Arial Black", sans-serif;
+  font-size: 28px;
+  font-weight: 400;
+}
+
+.stat-pending {
+  border-top: 3px solid #e2a235;
+}
+
+.stat-confirmed {
+  border-top: 3px solid #4f9864;
+}
+
+.reservation-panel {
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgb(22 43 32 / 4%);
+}
+
+.panel-heading {
+  min-height: 77px;
+  padding: 15px 19px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.panel-heading h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.panel-heading p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.planning-filters {
+  display: flex;
+  gap: 8px;
+}
+
+.planning-filters input {
+  min-height: 35px;
+  padding: 0 9px;
+  color: var(--ink);
+  background: white;
+  border: 1px solid #cbd5cf;
+  border-radius: 3px;
+  font: inherit;
+  font-size: 11px;
+}
+
+.planning-filters input:focus {
+  outline: 2px solid #8a58ad;
+  outline-offset: 1px;
+}
+
+.reservation-list {
+  display: grid;
+}
+
+.reservation-card {
+  padding: 17px 19px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.reservation-card:last-child {
+  border-bottom: 0;
+}
+
+.reservation-main {
+  min-width: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.reservation-time {
+  width: 93px;
+  min-height: 59px;
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #f0f4f1;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+
+.reservation-time strong {
+  color: var(--forest);
+  font-family: Impact, "Arial Black", sans-serif;
+  font-size: 19px;
+  font-weight: 400;
+}
+
+.reservation-time span {
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.reservation-description {
+  min-width: 0;
+}
+
+.reservation-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.reservation-heading h3 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.status-badge {
+  padding: 4px 7px;
+  border-radius: 10px;
+  font-size: 9px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.status-pending {
+  color: #78520a;
+  background: #fff2cc;
+}
+
+.status-confirmed {
+  color: #1f6332;
+  background: #e0f2e5;
+}
+
+.status-rejected,
+.status-cancelled {
+  color: #5e6661;
+  background: #e8ece9;
+}
+
+.client-name {
+  margin: 5px 0;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.reservation-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 13px;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.reservation-description code {
+  display: inline-block;
+  margin-top: 6px;
+  color: #737e77;
+  font-size: 9px;
+}
+
+.reservation-actions {
+  flex: 0 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 7px;
+}
+
+.reservation-actions button {
+  min-height: 34px;
+  padding: 0 9px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.confirm-action {
+  color: white;
+  background: var(--forest);
+}
+
+.reject-action,
+.cancel-action {
+  color: #852d36;
+  background: white;
+  border-color: #e3c2c5 !important;
+}
+
+.reservation-actions button:hover {
+  filter: brightness(0.94);
+}
+
+.update-progress {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.workshop-state {
+  padding: 40px 18px;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+}
+
+.workshop-empty > span {
+  font-size: 33px;
+}
+
+.workshop-empty h3 {
+  margin: 9px 0 6px;
+  color: var(--ink);
+  font-size: 16px;
+}
+
+.workshop-empty p {
+  margin: 0;
+}
+
+.workshop-error {
+  margin: 14px 18px;
+  padding: 10px 12px;
+  color: #8a2530;
+  background: #fff0f1;
+  border: 1px solid #e7c2c6;
+  font-size: 11px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+@media (max-width: 760px) {
+  .workshop-header {
+    padding: 10px 18px;
+  }
+
+  .demo-badge {
+    display: none;
+  }
+
+  .workshop-main {
+    width: min(100% - 28px, 600px);
+    padding-top: 29px;
+  }
+
+  .workshop-title-row {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 13px;
+  }
+
+  .workshop-stats {
+    gap: 8px;
+  }
+
+  .stat-card {
+    min-height: 80px;
+    padding: 11px;
+  }
+
+  .stat-label {
+    font-size: 9px;
+  }
+
+  .panel-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .planning-filters {
+    width: 100%;
+  }
+
+  .planning-filters label,
+  .planning-filters input {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .reservation-card {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .reservation-actions {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 430px) {
+  .workshop-brand strong {
+    font-size: 14px;
+  }
+
+  .workshop-header-actions {
+    gap: 0;
+  }
+
+  .workshop-stats {
+    grid-template-columns: 1fr;
+  }
+}

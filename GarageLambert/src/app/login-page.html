@@ -1,0 +1,39 @@
+<div class="account-top-stripe"></div>
+<main class="auth-card">
+  <a class="account-brand" href="/">GARAGE LAMBERT <span>&amp; FILS</span></a>
+  <p class="account-eyebrow">ESPACE ÉQUIPE</p>
+  <h1>Connexion</h1>
+  <p class="account-intro">Connecte-toi pour accéder à ton espace Garage Lambert.</p>
+
+  @if (errorMessage) {
+    <p class="account-error" role="alert">{{ errorMessage }}</p>
+  }
+
+  <form (ngSubmit)="submit()" #loginForm="ngForm">
+    <label>
+      Adresse e-mail
+      <input
+        type="email"
+        name="email"
+        [(ngModel)]="email"
+        autocomplete="username"
+        required
+      />
+    </label>
+    <label>
+      Mot de passe
+      <input
+        type="password"
+        name="password"
+        [(ngModel)]="password"
+        autocomplete="current-password"
+        required
+      />
+    </label>
+    <button class="account-primary" type="submit" [disabled]="loginForm.invalid || isLoading">
+      {{ isLoading ? 'Connexion…' : 'Se connecter' }}
+    </button>
+  </form>
+
+  <a class="account-back-link" href="/">← Retour au site public</a>
+</main>
